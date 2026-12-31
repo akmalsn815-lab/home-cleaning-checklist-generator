@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Cleaning Checklist Generator</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}label{display:block;margin:.5rem 0}@media print{button,select{display:none}}</style>
+</head>
+<body>
+<h1>Home Cleaning Checklist Generator</h1>
+<p>Pick a room, tick tasks, print.</p>
+<select id="room">
+<option value="kitchen">Kitchen</option>
+<option value="bathroom">Bathroom</option>
+<option value="bedroom">Bedroom</option>
+<option value="living">Living room</option>
+</select>
+<div id="list"></div>
+<button onclick="window.print()">Print checklist</button>
+<p>More checklists: <a href="https://smallhomechecklists.blogspot.com/">Small Home Checklists</a></p>
+<script>
+var tasks={kitchen:["Wipe counters","Clean sink","Empty trash","Mop floor"],bathroom:["Clean mirror","Scrub sink and toilet","Wipe shower","Mop floor"],bedroom:["Make bed","Dust surfaces","Vacuum floor","Empty trash"],living:["Dust surfaces","Vacuum or sweep","Tidy cushions","Clean windows"]};
+var room=document.getElementById("room"),list=document.getElementById("list");
+function render(){list.innerHTML="";tasks[room.value].forEach(function(t){var l=document.createElement("label");var c=document.createElement("input");c.type="checkbox";l.appendChild(c);l.appendChild(document.createTextNode(" "+t));list.appendChild(l);});}
+room.addEventListener("change",render);render();
+</script>
+</body>
+</html>
